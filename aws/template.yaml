@@ -1,0 +1,55 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: Answers with sources. One small web page, a limit of questions per day and a last day.
+Parameters:
+  ModelId: {Type: String, Default: amazon.nova-lite-v1:0}
+  DailyLimit: {Type: Number, Default: 40, MinValue: 0, MaxValue: 200}
+  CodeUrl: {Type: String, Default: ""}
+  LastDay: {Type: String, Default: "2027-06-20", AllowedPattern: '\d{4}-\d{2}-\d{2}'}
+Resources:
+  Counter:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      AttributeDefinitions: [{AttributeName: day, AttributeType: S}]
+      KeySchema: [{AttributeName: day, KeyType: HASH}]
+      ProvisionedThroughput: {ReadCapacityUnits: 1, WriteCapacityUnits: 1}
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties: {LogGroupName: !Sub "/aws/lambda/${AWS::StackName}", RetentionInDays: 14}
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}]
+      Policies:
+        - PolicyName: only-what-the-page-needs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - {Effect: Allow, Action: "bedrock:InvokeModel", Resource: !Sub "arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${ModelId}"}
+              - {Effect: Allow, Action: "dynamodb:UpdateItem", Resource: !GetAtt Counter.Arn}
+              - {Effect: Allow, Action: ["logs:CreateLogStream", "logs:PutLogEvents"], Resource: !Sub "${Logs.Arn}"}
+  Page:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: !Ref AWS::StackName
+      Runtime: python3.13
+      Architectures: [arm64]
+      Handler: handler.main
+      MemorySize: 256
+      Timeout: 60
+      Role: !GetAtt Role.Arn
+      Environment: {Variables: {TABLE: !Ref Counter, MODEL_ID: !Ref ModelId, DAILY_LIMIT: !Ref DailyLimit, LAST_DAY: !Ref LastDay, CODE_URL: !Ref CodeUrl}}
+      Code: {ZipFile: "def main(event, context): return {'statusCode': 503, 'body': 'Not ready yet.'}"}
+    DependsOn: Logs
+  Address:
+    Type: AWS::Lambda::Url
+    Properties: {TargetFunctionArn: !GetAtt Page.Arn, AuthType: NONE}
+  AnyoneMayOpenTheAddress:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !GetAtt Page.Arn, Action: "lambda:InvokeFunctionUrl", Principal: "*", FunctionUrlAuthType: NONE}
+  OnlyThroughTheAddress:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !GetAtt Page.Arn, Action: "lambda:InvokeFunction", Principal: "*", InvokedViaFunctionUrl: true}
+Outputs:
+  Address: {Value: !GetAtt Address.FunctionUrl}

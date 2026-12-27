@@ -65,6 +65,23 @@ python3 test_ask.py
 
 By default the model runs on your own computer, so no document leaves it. To use another one, set `MODEL_COMMAND` to a program that reads a prompt and prints the answer. The results above were measured that way.
 
+## Put it online
+
+The folder `aws/` turns it into a small web page on AWS Lambda, with a model on Amazon Bedrock. In AWS CloudShell:
+
+```
+git clone <the address of this repository>
+sh answers-with-sources/aws/deploy.sh
+```
+
+The last line it prints is the address of the page. `sh answers-with-sources/aws/deploy.sh remove` takes everything down.
+
+- It answers at most 40 questions a day, counted in a small table, so a visitor cannot run up the bill.
+- After the last day set in `template.yaml` it stops calling the model.
+- The page may only use one model and one table. Questions are not saved or logged.
+- `python3 aws/test_handler.py` tests the page without AWS.
+- The results above were measured with Claude Haiku. The page uses Amazon Nova Lite, which still has to be measured on the same questions.
+
 ## Who did what
 
 I chose the problem, set the rules and decided how to check the result. The Python was written with AI coding tools.

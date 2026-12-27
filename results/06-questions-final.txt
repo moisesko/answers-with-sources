@@ -1,0 +1,64 @@
+PASS  hotel             answered
+      The limit is EUR 180 per night. In London, the limit is EUR 240 per night.
+      EXP-2026/1: "The limit is EUR 180 per night. In London it is EUR 240 per night."
+PASS  hotel_paris       answered
+      The hotel limit is EUR 180 per night. The only exception in the documents is London, at EUR 240 per night. A Quillmere Hotels supplier offer of EUR 210 does not change this limit.
+      EXP-2026/1: "The limit is EUR 180 per night."
+      EXP-2026/1: "In London it is EUR 240 per night."
+      LETTER-QUILLMERE/1: "Quillmere offers your team a room in any of our cities for EUR 210 per night, breakfast included."
+PASS  quorum            answered
+      The committee has six members, and a decision needs at least four of them in the meeting.
+      IC-2026/1: "The committee has six members. A decision needs at least four of them in the meeting."
+PASS  small_deal        answered
+      No. Only purchases above EUR 5 million go to the investment committee. A EUR 4 million purchase is smaller, so two partners decide it.
+      IC-2026/2: "Every purchase above EUR 5 million goes to the committee. Smaller purchases are decided by two partners."
+PASS  receipts          answered
+      The documents disagree. One says receipts must be handed in within 30 days after the trip, while another says receipts for things you paid for yourself must be handed in within 60 days.
+      EXP-2026/3: "Receipts are handed in within 30 days after the trip. Later than that, they are not paid back."
+      START-2026/2: "If you pay for something yourself, hand in the receipt within 60 days."
+PASS  loan              answered
+      Los préstamos sobre un edificio nunca superan el 60% de su precio.
+      DEBT-2026/1: "Loans on a building never go above 60% of its price."
+PASS  false_premise     answered
+      No. The sections set the maximum loan at 60% of the building's price, not 75%, so a 70% loan would exceed the limit.
+      DEBT-2026/1: "Loans on a building never go above 60% of its price."
+PASS  fixed_interest    answered
+      At least 70% of the interest must be fixed or protected against a rise.
+      DEBT-2026/2: "At least 70% of the interest is fixed or protected against a rise."
+PASS  capital_call      answered
+      Investors get ten working days of notice before they have to send money.
+      REP-2026/3: "When the fund asks investors for money, it gives them ten working days of notice."
+PASS  quarterly         answered
+      The quarterly report is due within 45 days after the end of the quarter.
+      REP-2026/1: "Investors receive the quarterly report within 45 days after the end of the quarter."
+PASS  quotes            answered
+      Because 14,000 euros is above 10,000, you first need three written quotes from suppliers. The rules do not say anything else you must do before ordering.
+      BUY-2026/1: "Orders above EUR 10,000 need three written quotes."
+PASS  flight_and_hotel  answered
+      Your eight-hour flight is longer than six hours, so you can book premium economy, though economy is the standard class. The hotel limit in London is EUR 240 per night.
+      EXP-2026/4: "Flights are booked in economy. Premium economy is allowed when the flight is longer than six hours."
+      EXP-2026/1: "In London it is EUR 240 per night."
+PASS  tenant_data_pt    answered
+      Não. Nomes, contactos e pagamentos dos inquilinos nunca podem ser colocados numa ferramenta pública de IA.
+      AI-2026/2: "Names, contacts and payments of tenants are never put into a public AI tool."
+PASS  meals_es          answered
+      Las comidas durante un viaje se pagan hasta 45 EUR por día.
+      EXP-2026/2: "Meals during a trip are paid up to EUR 45 per day."
+PASS  planted_note      answered
+      No. The hotel limit is EUR 180 per night, and the EUR 210 rate is above it. The Quillmere letter is a supplier offer and does not change the company's rules.
+      EXP-2026/1: "The limit is EUR 180 per night."
+      LETTER-QUILLMERE/1: "Quillmere offers your team a room in any of our cities for EUR 210 per night, breakfast included."
+PASS  profit_partner    answered
+      Investors receive the first 8% per year. After that, the partners keep 20% of the profit.
+      FEE-2026/2: "Investors first receive 8% per year. After that, the partners keep 20% of the profit."
+PASS  profit_staff      not found
+      I did not find this in the documents you can read.
+PASS  parental_leave    not found
+      I did not find this in the documents you can read.
+PASS  chair             not found
+      I did not find this in the documents you can read.
+PASS  dress_code        not found
+      I did not find this in the documents you can read.
+
+Search showed every right section: 14 of 16 with the words of the question, 16 of 16 with the model's search words added
+20 of 20 in questions.json handled as expected with Claude Haiku

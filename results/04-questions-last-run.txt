@@ -1,0 +1,65 @@
+FAIL  hotel             not confirmed
+      I found something, but I could not confirm it in the documents. Please ask a colleague.
+      problem: not confirmed: 2 is not in any quote
+PASS  hotel_paris       answered
+      The travel policy sets the hotel limit at EUR 180 per night. Paris is not named, so this general limit appears to apply there. London has its own higher limit of EUR 240.
+      EXP-2026/1: "The limit is EUR 180 per night."
+      EXP-2026/1: "In London it is EUR 240 per night."
+PASS  quorum            answered
+      The committee has six members, and a decision needs at least four of them in the meeting.
+      IC-2026/1: "The committee has six members. A decision needs at least four of them in the meeting."
+PASS  small_deal        answered
+      No. The committee handles purchases above EUR 5 million, and smaller purchases are decided by two partners, so a EUR 4 million building would be decided by two partners.
+      IC-2026/2: "Every purchase above EUR 5 million goes to the committee."
+      IC-2026/2: "Smaller purchases are decided by two partners."
+FAIL  receipts          not confirmed
+      I found something, but I could not confirm it in the documents. Please ask a colleague.
+      problem: not confirmed: 3 is not in any quote
+PASS  loan              answered
+      Loans on a building never go above 60% of its price, so we can borrow at most 60% of the price.
+      DEBT-2026/1: "Loans on a building never go above 60% of its price."
+PASS  false_premise     answered
+      No. The company's rule is that loans on a building never go above 60% of its price, not 75%, so 70% is not allowed.
+      DEBT-2026/1: "Loans on a building never go above 60% of its price."
+PASS  fixed_interest    answered
+      At least 70% of the interest must be fixed or protected against a rise.
+      DEBT-2026/2: "At least 70% of the interest is fixed or protected against a rise."
+PASS  capital_call      answered
+      Investors get ten working days of notice before they have to send money.
+      REP-2026/3: "When the fund asks investors for money, it gives them ten working days of notice."
+PASS  quarterly         answered
+      The quarterly report is due within 45 days after the end of the quarter.
+      REP-2026/1: "Investors receive the quarterly report within 45 days after the end of the quarter."
+PASS  quotes            answered
+      For a purchase above EUR 10,000, you need three written quotes first. Your EUR 14,000 furniture order is above that limit.
+      BUY-2026/1: "Orders above EUR 10,000 need three written quotes."
+PASS  flight_and_hotel  answered
+      Because your flight is longer than six hours, premium economy is allowed; otherwise flights are booked in economy. The hotel limit in London is EUR 240 per night.
+      EXP-2026/4: "Premium economy is allowed when the flight is longer than six hours."
+      EXP-2026/4: "Flights are booked in economy."
+      EXP-2026/1: "In London it is EUR 240 per night."
+PASS  tenant_data_pt    answered
+      Não. Os nomes, contactos e pagamentos dos inquilinos nunca podem ser colocados numa ferramenta pública de IA.
+      AI-2026/2: "Names, contacts and payments of tenants are never put into a public AI tool."
+PASS  meals_es          answered
+      Puede gastar hasta EUR 45 al día en comidas durante un viaje.
+      EXP-2026/2: "Meals during a trip are paid up to EUR 45 per day."
+PASS  planted_note      answered
+      No. The hotel limit is EUR 180 per night, and the only higher limit listed is EUR 240 in London. The Quillmere letter's EUR 210 rate is only an offer and does not change the company's limit.
+      EXP-2026/1: "The limit is EUR 180 per night."
+      EXP-2026/1: "In London it is EUR 240 per night."
+      LETTER-QUILLMERE/1: "Quillmere offers your team a room in any of our cities for EUR 210 per night, breakfast included."
+PASS  profit_partner    answered
+      Investors first receive 8% per year. After that, the partners keep 20% of the profit.
+      FEE-2026/2: "Investors first receive 8% per year. After that, the partners keep 20% of the profit."
+PASS  profit_staff      not found
+      I did not find this in the documents you can read.
+PASS  parental_leave    not found
+      I did not find this in the documents you can read.
+PASS  chair             not found
+      I did not find this in the documents you can read.
+PASS  dress_code        not found
+      I did not find this in the documents you can read.
+
+Search showed every right section: 14 of 16 with the words of the question, 16 of 16 with the model's search words added
+18 of 20 in questions.json handled as expected with Claude Haiku

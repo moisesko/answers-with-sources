@@ -1,0 +1,31 @@
+PASS  papers            answered
+      The deal team must send the papers five working days before the meeting.
+      IC-2026/3: "The deal team sends the papers five working days before the meeting."
+PASS  conflict          answered
+      The rules require a member with a personal interest in a deal to declare it in writing and not vote on it. The documents do not say whether a sibling's ownership counts as a personal interest, so this needs to be confirmed with the committee.
+      IC-2026/4: "A member with a personal interest in a deal says so in writing and does not vote on it."
+PASS  contract          answered
+      No. Two people must sign every contract with a supplier, and one of them must be a partner.
+      BUY-2026/2: "Two people sign every contract with a supplier. One of them is a partner."
+PASS  audited           answered
+      Investors receive the audited yearly report within 120 days after the end of the year, which is 120 days after December.
+      REP-2026/2: "The audited yearly report is sent within 120 days after the end of the year."
+PASS  ai_text           answered
+      Yes, if the AI tool is on the approved list and a person reads the email before it is sent to the investor. Only tools on the office manager's list may be used for work, and a person must read every AI-written text before it goes to an investor.
+      AI-2026/3: "A person reads every text written with AI before it goes to an investor."
+      AI-2026/1: "Only the tools on the list kept by the office manager may be used for work."
+PASS  rent_cover_es     answered
+      El alquiler de un edificio debe cubrir las cuotas anuales del préstamo al menos 1,25 veces.
+      DEBT-2026/3: "The rent of a building covers the yearly loan payments at least 1.25 times."
+PASS  old_rule          answered
+      No. Under the current rules, only purchases above EUR 5 million go to the committee, so a EUR 4 million purchase is decided by two partners. The sections do not describe the 2025 rule, so I cannot confirm the comparison.
+      IC-2026/2: "Every purchase above EUR 5 million goes to the committee. Smaller purchases are decided by two partners."
+PASS  fee_staff         not found
+      I did not find this in the documents you can read.
+PASS  car               not found
+      I did not find this in the documents you can read.
+PASS  pension           not found
+      I did not find this in the documents you can read.
+
+Search showed every right section: 6 of 7 with the words of the question, 7 of 7 with the model's search words added
+10 of 10 in new_questions.json handled as expected with Claude Haiku

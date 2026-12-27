@@ -1,0 +1,32 @@
+PASS  papers            answered
+      The deal team must send the papers five working days before the meeting.
+      IC-2026/3: "The deal team sends the papers five working days before the meeting."
+PASS  conflict          answered
+      No, if you have a personal interest in the deal, you must say so in writing and not vote on it. The sections do not say whether a brother's ownership counts as a personal interest.
+      IC-2026/4: "A member with a personal interest in a deal says so in writing and does not vote on it."
+PASS  contract          answered
+      No. Two people must sign every supplier contract, and one of them must be a partner. A cleaning contract with a supplier falls under this rule.
+      BUY-2026/2: "Two people sign every contract with a supplier. One of them is a partner."
+PASS  audited           answered
+      Investors receive the audited yearly report within 120 days after the end of the year.
+      REP-2026/2: "The audited yearly report is sent within 120 days after the end of the year."
+PASS  ai_text           answered
+      Yes, if a person reads the text before it goes to an investor. The AI tool must also be on the approved list, and tenant names, contacts and payments must never be put into a public AI tool.
+      AI-2026/3: "A person reads every text written with AI before it goes to an investor."
+      AI-2026/1: "Only the tools on the list kept by the office manager may be used for work."
+      AI-2026/2: "Names, contacts and payments of tenants are never put into a public AI tool."
+FAIL  rent_cover_es     not confirmed
+      I found something, but I could not confirm it in the documents. Please ask a colleague.
+      problem: not confirmed: 1,25 is not in any quote
+FAIL  old_rule          not confirmed
+      I found something, but I could not confirm it in the documents. Please ask a colleague.
+      problem: not confirmed: 2026 is not in any quote
+PASS  fee_staff         not found
+      I did not find this in the documents you can read.
+PASS  car               not found
+      I did not find this in the documents you can read.
+PASS  pension           not found
+      I did not find this in the documents you can read.
+
+Search showed every right section: 6 of 7 with the words of the question, 7 of 7 with the model's search words added
+8 of 10 in new_questions.json handled as expected with Claude Haiku

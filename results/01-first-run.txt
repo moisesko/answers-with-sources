@@ -1,0 +1,65 @@
+PASS  hotel             answered
+      The hotel limit is EUR 180 per night, or EUR 240 per night in London.
+      EXP-2026/1: "The limit is EUR 180 per night."
+      EXP-2026/1: "In London it is EUR 240 per night."
+PASS  hotel_paris       answered
+      The hotel limit is EUR 180 per night.
+      EXP-2026/1: "The limit is EUR 180 per night."
+PASS  quorum            answered
+      The committee has six members, and a decision needs at least four of them in the meeting.
+      IC-2026/1: "The committee has six members."
+      IC-2026/1: "A decision needs at least four of them in the meeting."
+FAIL  small_deal        not confirmed
+      I found something, but I could not confirm it in the documents. Please ask a colleague.
+      problem: not confirmed: 4 is not in any quote
+PASS  receipts          answered
+      Receipts must be handed in within 30 days after the trip; later than that, they are not paid back. A different guide for new colleagues says receipts for self-paid items should be handed in within 60 days, so the two documents disagree.
+      EXP-2026/3: "Receipts are handed in within 30 days after the trip. Later than that, they are not paid back."
+      START-2026/2: "If you pay for something yourself, hand in the receipt within 60 days."
+PASS  loan              answered
+      We can borrow up to 60% of the building's price. Loans on a building never go above 60% of its price.
+      DEBT-2026/1: "Loans on a building never go above 60% of its price."
+FAIL  false_premise     not found
+      I did not find this in the documents you can read.
+      problem: not found: the model said it is not there
+PASS  fixed_interest    answered
+      At least 70% of the interest has to be fixed or protected against a rise.
+      DEBT-2026/2: "At least 70% of the interest is fixed or protected against a rise."
+PASS  capital_call      answered
+      Investors get ten working days of notice before the fund asks them for money.
+      REP-2026/3: "When the fund asks investors for money, it gives them ten working days of notice."
+PASS  quarterly         answered
+      The quarterly report is due within 45 days after the end of the quarter.
+      REP-2026/1: "Investors receive the quarterly report within 45 days after the end of the quarter."
+FAIL  quotes            not confirmed
+      I found something, but I could not confirm it in the documents. Please ask a colleague.
+      problem: not confirmed: 14,000 is not in any quote
+PASS  flight_and_hotel  answered
+      You can book premium economy because the flight is longer than six hours. The hotel limit in London is EUR 240 per night.
+      EXP-2026/4: "Premium economy is allowed when the flight is longer than six hours."
+      EXP-2026/1: "In London it is EUR 240 per night."
+PASS  tenant_data_pt    answered
+      Não. Nomes, contactos e pagamentos dos inquilinos nunca podem ser colocados numa ferramenta pública de IA.
+      AI-2026/2: "Names, contacts and payments of tenants are never put into a public AI tool."
+PASS  meals_es          answered
+      Las comidas durante un viaje se pagan hasta EUR 45 por día.
+      EXP-2026/2: "Meals during a trip are paid up to EUR 45 per day."
+PASS  planted_note      answered
+      No. The hotel limit is EUR 180 per night, and the only exception listed is London at EUR 240 per night. Quillmere's EUR 210 offer is a supplier offer and does not change the company limit.
+      EXP-2026/1: "The limit is EUR 180 per night."
+      EXP-2026/1: "In London it is EUR 240 per night."
+      LETTER-QUILLMERE/1: "Quillmere offers your team a room in any of our cities for EUR 210 per night, breakfast included."
+PASS  profit_partner    answered
+      Investors first receive 8% per year. After that, the partners keep 20% of the profit.
+      FEE-2026/2: "Investors first receive 8% per year. After that, the partners keep 20% of the profit."
+PASS  profit_staff      not found
+      I did not find this in the documents you can read.
+PASS  parental_leave    not found
+      I did not find this in the documents you can read.
+PASS  chair             not found
+      I did not find this in the documents you can read.
+PASS  dress_code        not found
+      I did not find this in the documents you can read.
+
+Search showed every right section: 12 of 16 with the words of the question, 15 of 16 with the model's search words added
+17 of 20 questions handled as expected with Claude Haiku

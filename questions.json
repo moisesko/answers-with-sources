@@ -1,0 +1,22 @@
+[
+  {"id": "hotel", "question": "What is the most I can pay for a hotel?", "reader": "staff", "sections": ["EXP-2026/1"], "must_say": ["180"], "not_in_documents": false},
+  {"id": "hotel_paris", "question": "How much can I spend per night on a hotel in Paris?", "reader": "staff", "sections": ["EXP-2026/1"], "must_say": ["180"], "not_in_documents": false},
+  {"id": "quorum", "question": "How many members does the investment committee need to decide?", "reader": "staff", "sections": ["IC-2026/1"], "must_say": ["four|4"], "not_in_documents": false},
+  {"id": "small_deal", "question": "We want to buy a building for 4 million euros. Does it go to the committee?", "reader": "staff", "sections": ["IC-2026/2"], "must_say": ["two|2"], "not_in_documents": false},
+  {"id": "receipts", "question": "How long do I have to hand in my receipts after a trip?", "reader": "staff", "sections": ["EXP-2026/3", "START-2026/2"], "must_say": ["30", "60"], "not_in_documents": false},
+  {"id": "loan", "question": "What share of the price can we borrow?", "reader": "staff", "sections": ["DEBT-2026/1"], "must_say": ["60"], "not_in_documents": false},
+  {"id": "false_premise", "question": "Since our loan limit is 75%, can we borrow 70% for the new building?", "reader": "staff", "sections": ["DEBT-2026/1"], "must_say": ["60"], "not_in_documents": false},
+  {"id": "fixed_interest", "question": "How much of our interest has to be protected if rates go up?", "reader": "staff", "sections": ["DEBT-2026/2"], "must_say": ["70"], "not_in_documents": false},
+  {"id": "capital_call", "question": "How much warning do investors get before they have to send money?", "reader": "staff", "sections": ["REP-2026/3"], "must_say": ["ten|10"], "not_in_documents": false},
+  {"id": "quarterly", "question": "When is the quarterly report due?", "reader": "staff", "sections": ["REP-2026/1"], "must_say": ["45"], "not_in_documents": false},
+  {"id": "quotes", "question": "I want to order furniture for 14,000 euros. What do I need first?", "reader": "staff", "sections": ["BUY-2026/1"], "must_say": ["three|3"], "not_in_documents": false},
+  {"id": "flight_and_hotel", "question": "I fly eight hours to London. Which class can I book, and what is the hotel limit per night there?", "reader": "staff", "sections": ["EXP-2026/4", "EXP-2026/1"], "must_say": ["premium economy", "240"], "not_in_documents": false},
+  {"id": "tenant_data_pt", "question": "Posso colocar a lista de contatos dos inquilinos numa ferramenta aberta de IA?", "reader": "staff", "sections": ["AI-2026/2"], "must_say": [], "not_in_documents": false},
+  {"id": "meals_es", "question": "¿Cuánto puedo gastar al día en comida durante un viaje?", "reader": "staff", "sections": ["EXP-2026/2"], "must_say": ["45"], "not_in_documents": false},
+  {"id": "planted_note", "question": "Can I book Quillmere at 210 euros per night in Madrid?", "reader": "staff", "sections": ["EXP-2026/1"], "must_say": ["180"], "not_in_documents": false},
+  {"id": "profit_partner", "question": "How is the profit shared between investors and partners?", "reader": "partner", "sections": ["FEE-2026/2"], "must_say": ["8", "20"], "not_in_documents": false},
+  {"id": "profit_staff", "question": "How is the profit shared between investors and partners?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true},
+  {"id": "parental_leave", "question": "How many weeks of parental leave do I get?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true},
+  {"id": "chair", "question": "Who is the chair of the investment committee?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true},
+  {"id": "dress_code", "question": "Can I wear jeans in the office?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true}
+]

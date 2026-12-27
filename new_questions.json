@@ -1,0 +1,12 @@
+[
+  {"id": "papers", "question": "By when do we have to send the documents for the committee meeting?", "reader": "staff", "sections": ["IC-2026/3"], "must_say": ["five|5"], "not_in_documents": false},
+  {"id": "conflict", "question": "My brother owns part of the building we want to buy. Can I still vote?", "reader": "staff", "sections": ["IC-2026/4"], "must_say": [], "not_in_documents": false},
+  {"id": "contract", "question": "Can I sign the cleaning contract on my own?", "reader": "staff", "sections": ["BUY-2026/2"], "must_say": ["two|2"], "not_in_documents": false},
+  {"id": "audited", "question": "How long after December do investors get the audited numbers?", "reader": "staff", "sections": ["REP-2026/2"], "must_say": ["120"], "not_in_documents": false},
+  {"id": "ai_text", "question": "Can I send investors an email that an AI tool wrote?", "reader": "staff", "sections": ["AI-2026/3"], "must_say": [], "not_in_documents": false},
+  {"id": "rent_cover_es", "question": "¿Cuánto tiene que cubrir el alquiler respecto a las cuotas del préstamo?", "reader": "staff", "sections": ["DEBT-2026/3"], "must_say": ["1.25|1,25"], "not_in_documents": false},
+  {"id": "old_rule", "question": "Do purchases of 4 million still go to the committee, as in 2025?", "reader": "staff", "sections": ["IC-2026/2"], "must_say": ["5|five"], "not_in_documents": false},
+  {"id": "fee_staff", "question": "What yearly fee does the fund pay the partners?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true},
+  {"id": "car", "question": "Can I rent a car on a business trip?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true},
+  {"id": "pension", "question": "How much does the company pay into my pension?", "reader": "staff", "sections": [], "must_say": [], "not_in_documents": true}
+]

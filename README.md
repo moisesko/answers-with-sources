@@ -33,7 +33,7 @@ The hotel limit is EUR 180 per night, or EUR 240 per night in London.
 | 2. After both corrections | 19 of 20 | 0 | One answer was stopped because it said "the 2026 guide" |
 | 3. Ten new questions, asked once | 8 of 10 | 0 | One more "2026", and "1,25" written the Spanish way |
 | 4. The same 30 questions, after both corrections | 28 of 30 | 0 | Two answers were stopped because they named their section, as in "EXP-2026/3" |
-| 5. The same 30 questions, last version | 30 of 30 | 0 | |
+| 5. The same 30 questions, last version | 30 of 30 | 0 | One right answer came in Spanish to a question in English |
 
 Run 3 is the fairest number, because I wrote those questions after the code. Runs 4 and 5 repeat questions I had already corrected for.
 
@@ -46,6 +46,7 @@ Measured with Claude Haiku. The full output is in `results/`.
 ## What it does not do
 
 - A real quote can still support a wrong conclusion. The check compares words and numbers, not the reasoning, so the source is always shown.
+- The check does not look at the language of the answer. The Spanish answer in run 5 passed, and only reading the output showed it.
 - It takes the reader's group as given. In a real company that comes from the login.
 - With thousands of documents, word search would not be enough. The next step is to compare it with search by meaning on these same questions.
 - It reads text files, not scanned pages.

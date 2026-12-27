@@ -6,6 +6,7 @@ The questions are not saved or logged.
 import base64
 import html
 import os
+import re
 from datetime import datetime, timezone
 from urllib.parse import parse_qs
 
@@ -74,7 +75,7 @@ def bedrock(prompt):
 def page(result="", question="", reader="staff", status=200):
     values = {"QUESTION": html.escape(question), "STAFF": " selected" * (reader == "staff"), "PARTNER": " selected" * (reader == "partner"),
               "EXAMPLES": "".join(f"<li>{example}</li>" for example in EXAMPLES), "RESULT": result,
-              "CODE": f' <a href="{html.escape(CODE_URL)}">Code and test results</a>' if CODE_URL.startswith("https://") else ""}
+              "CODE": f' <a href="{html.escape(CODE_URL)}">Code and test results</a>' if re.fullmatch(r"https://[^@?#\s]+", CODE_URL) else ""}
     body = PAGE
     for name in ("CODE", "EXAMPLES", "STAFF", "PARTNER", "RESULT", "QUESTION"):  # the visitor's text goes in last, so it is never read as a slot
         body = body.replace(name, values[name], 1)

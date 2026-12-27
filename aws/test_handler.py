@@ -4,6 +4,7 @@ import json
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 from urllib.parse import urlencode
 
 HERE = Path(__file__).parent
@@ -35,6 +36,13 @@ class Page(unittest.TestCase):
         self.assertEqual((answer["statusCode"], self.prompts), (200, []))
         for slot in ("CODE", "QUESTION", "RESULT", "STAFF", "PARTNER", "EXAMPLES"):
             self.assertNotIn(slot, answer["body"])
+
+    def test_an_address_with_a_key_in_it_never_reaches_the_page(self):
+        opening = {"requestContext": {"http": {"method": "GET"}}}
+        for address, shown in (("https://example.test/code", True), ("https://name:key@example.test/code", False), ("https://key@example.test/code", False),
+                               ("https://example.test/code?token=key", False), ("javascript:alert(1)", False), ("", False)):
+            with patch.object(handler, "CODE_URL", address):
+                self.assertEqual("Code and test results" in self.run_page(opening)["body"], shown, address)
 
     def test_the_answer_comes_with_its_source(self):
         for encoded in (False, True):

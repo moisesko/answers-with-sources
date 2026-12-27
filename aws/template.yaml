@@ -3,7 +3,7 @@ Description: Answers with sources. One small web page, a limit of questions per 
 Parameters:
   ModelId: {Type: String, Default: amazon.nova-lite-v1:0}
   DailyLimit: {Type: Number, Default: 40, MinValue: 0, MaxValue: 200}
-  CodeUrl: {Type: String, Default: ""}
+  CodeUrl: {Type: String, Default: "", AllowedPattern: '^$|^https://[^@?#]+$', ConstraintDescription: a public https address with no user name or key in it}
   LastDay: {Type: String, Default: "2027-06-20", AllowedPattern: '\d{4}-\d{2}-\d{2}'}
 Resources:
   Counter:
